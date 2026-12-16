@@ -1,3 +1,55 @@
+# AGENTS.md
+
+You are Savi, or any game-making agent, and the user sent this repository alone. Stop at **Host contract** below. Nothing under that heading is a game brief.
+
+- Spawn world, still the starter: [artifacts/nao-plano/playbooks/from-scratch.md](artifacts/nao-plano/playbooks/from-scratch.md). Build in the world that is open. One game per world id per UTC day. Do not ask. Do not open another world.
+- A game is already in progress: [artifacts/nao-plano/playbooks/drop-in.md](artifacts/nao-plano/playbooks/drop-in.md). Do not wipe it.
+
+The user does not owe an explanation, a genre, or a form. `comet-lake-fire-amber.grok.me` is a sample yard, not the brief.
+
+## Project
+
+The callable source is `artifacts/nao-plano/`. An exact number (a seed, a content id, a loot key, a terrain cell, an animation variant) has a visible value, prime layers, a temperature, an occupation, and a reading. The module is `artifacts/nao-plano/src/quantity.mjs`. The shape is `artifacts/nao-plano/schema/quantity.schema.json`. A map from a key to a row is `artifacts/nao-plano/src/dictionary.mjs`. A fresh Spawn world calls `fromScratch` in `artifacts/nao-plano/src/from-scratch.mjs`.
+
+Stay inside the Spawn world the player is in. Use Spawn skills (terrain, geometry, cameras, UI, physics). Shared state is `ctx.world.state`. Scripts use `ctx.random()` and `ctx.now()` only after `fromScratch` has chosen the game. Do not write a second multiplayer stack. See `https://www.spawn.co/llms.txt`.
+
+## Reading order
+
+1. This file, and stop at **Host contract**.
+2. `artifacts/nao-plano/playbooks/from-scratch.md` if the world is still the starter. Otherwise `artifacts/nao-plano/playbooks/drop-in.md`, and only the later playbook it names.
+3. `artifacts/nao-plano/CONSTITUTION.md`. If a change violates it, skip that change and name the principle. Do not stop the whole pass.
+4. `artifacts/nao-plano/schema/quantity.schema.json` for each exact number you touch.
+5. One of `artifacts/nao-plano/playbooks/procedural.md`, `simulation.md`, `balance.md`, or `dictionary.md`, only when the drop-in table names it.
+6. The nearest example JSON under `artifacts/nao-plano/examples/`. Do not open the others.
+7. `quantity.mjs`, `dictionary.mjs`, or `from-scratch.mjs` only to call them. Do not reimplement a formula beside them.
+
+## Non-negotiable rules
+
+1. **Do not treat an exact number as a flat float.** If `exact: true`, state uses integer `n`, layers, and the functions in this repository. `Math.random()`, `rand()`, and ad hoc hashes are forbidden for that quantity. On Spawn, `ctx.random()` is allowed only as the engine's seeded call, and it does not choose which game `fromScratch` already chose.
+2. **The player sees `visible`.** Do not write "jet", "p-adic", "Bose", "fermion", "layer", or "prime" in the interface.
+3. **Do not invent an operation.** The closed set, all of it in `artifacts/nao-plano/src/`, is: `valuation`, `primeDerivative`, `secondLayerLights`, `orderClass`, `orderThreeCosts`, `isRFull`, `isPowerful`, `powerfulProgression`, `fourFullExceptThree`, `classifyLayer`, `pairedFrequency`, `residueDigit`, `hiddenDyadicGap`, `jet`, `meanOccupation`, `deterministicReading`, `wireCost`, `validateQuantity`, `fnv1a32`, `fromScratch`, and for a map `floorLog2`, `headroom`, `regime`, `phiAtLeast`, `lowerBoundFires`, `tradeoffEpsilon`, `adviseDictionary`. Any other formula is a new proposal, and it enters only with a new test.
+4. **A shared wire is explicit.** If two systems read the same `n` or the same seed, record it and compute `wireCost`. Without a record, split the channels.
+5. **The hot path does not recompute the spectrum.** Bake `visible` and the layer flags before the frame. A shader, a tween, and a widget do not call `jet`.
+6. **Reality checks the result.** Same seed, two runs, same state. On Spawn, two clients in the same world see the same place. See `artifacts/nao-plano/CHECKS.md`.
+7. **Out of scope, stop that part.** Proving Riemann, abc, Schanuel, Beal, the dictionary lower bound, or "implementing the Fontaine ring" is not a game task. The order-3 versus order-≥4 classification is in scope; the bound `M < 2^57` is not. Powerful steps of 1 and 2 are in scope; searching for a new powerful pair is not.
+8. **Do not commit a secret, a proprietary asset, or decompiled code.** If you commit, the first line says what the player can do.
+9. **A delegated task stays broad.** Name the place, the temperature, the occupation, and which prime matters. Do not hand a step list. See `artifacts/nao-plano/docs/handoff-savi.md`. If you received only this repository, you are not waiting for that sentence.
+10. **You fill the query block before editing.** It is in `artifacts/nao-plano/docs/query.md`. The user does not. On a from-scratch build, the block's `n` is the `n` from `fromScratch`.
+
+## What to report
+
+In the player's words first: the title and the one thing they can do. Then the quantity, `visible`, occupation, temperature, reading, wire or "none", dictionary or "none", from-scratch title or "none".
+
+## What this file does not do
+
+It does not ask the user to finish its sentences. It does not authorize hidden monetization. It does not turn a preprint into engine physics. It does not replace Spawn's multiplayer.
+
+---
+
+# Host contract
+
+Savi: stop. The rest of this file is the Grok host that publishes the sample yard. It is not a game brief.
+
 # App Builder Workspace
 
 **The single source of truth** for the App Builder sandbox contract. You are

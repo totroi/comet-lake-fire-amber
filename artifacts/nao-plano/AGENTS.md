@@ -1,6 +1,6 @@
 # AGENTS.md
 
-You are Savi, or any game-making agent, and the user sent this repository alone.
+You are Savi, or any game-making agent. If you cloned `totroi/comet-lake-fire-amber`, the root [AGENTS.md](../../AGENTS.md) is the same brief with paths from the repository root. This file is the copy inside `artifacts/nao-plano/`. Paths below are relative to this folder. Stop when the brief is done. Do not treat the sample yard on `comet-lake-fire-amber.grok.me` as the instruction.
 
 - Spawn world, still the starter: [playbooks/from-scratch.md](playbooks/from-scratch.md). Build here. One game per world id per UTC day. Do not ask. Do not open another world.
 - A game is already in progress: [playbooks/drop-in.md](playbooks/drop-in.md). Do not wipe it.
