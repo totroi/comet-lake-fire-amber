@@ -1,0 +1,5 @@
+name = "nao_plano"
+defaultTargets = ["NaoPlano"]
+
+[[lean_lib]]
+name = "NaoPlano"

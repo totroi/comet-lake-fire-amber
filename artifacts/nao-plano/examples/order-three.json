@@ -1,0 +1,14 @@
+{
+  "id": "item.order.three",
+  "n": 2000,
+  "visible": 3,
+  "layers": [
+    { "prime": 2, "exponent": 4 },
+    { "prime": 5, "exponent": 3 }
+  ],
+  "occupation": "fermionic",
+  "temperature": 0,
+  "reading": "coarse",
+  "exact": true,
+  "seed": "order-three"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "render.height",
+  "visible": 4,
+  "occupation": "bosonic",
+  "temperature": 0,
+  "reading": "coarse",
+  "exact": false
+}

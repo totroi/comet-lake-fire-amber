@@ -1,0 +1,9 @@
+{
+  "name": "nao-plano",
+  "private": true,
+  "type": "module",
+  "description": "Lookup contract for a game AI: integers with a spectrum, not flat labels.",
+  "scripts": {
+    "test": "node --test src/quantity.test.mjs"
+  }
+}

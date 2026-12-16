@@ -1,0 +1,13 @@
+{"plugins": [],
+ "package": "nao_plano",
+ "options": {},
+ "name": "NaoPlano",
+ "isModule": false,
+ "importArts":
+ {"NaoPlano.Progression":
+  [["/workspace/artifacts/nao-plano/lean/.lake/build/lib/lean/NaoPlano/Progression.olean"]],
+  "NaoPlano.Dictionary":
+  [["/workspace/artifacts/nao-plano/lean/.lake/build/lib/lean/NaoPlano/Dictionary.olean"]],
+  "NaoPlano.Check":
+  [["/workspace/artifacts/nao-plano/lean/.lake/build/lib/lean/NaoPlano/Check.olean"]]},
+ "dynlibs": []}

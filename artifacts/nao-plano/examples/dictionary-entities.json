@@ -1,0 +1,7 @@
+{
+  "id": "index.entities",
+  "n": 1048576,
+  "wordBits": 64,
+  "dynamic": true,
+  "note": "A million live ids. adviseDictionary returns fusion, no new seed."
+}

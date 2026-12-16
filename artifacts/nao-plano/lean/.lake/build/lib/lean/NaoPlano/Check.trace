@@ -1,0 +1,36 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["287e4fa265c43c44.olean"],
+  "m": false,
+  "i": "681d6a5bdbbb2127.ilean",
+  "c": "0d460de48ad0bb9a.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/workspace/artifacts/nao-plano/lean/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.37.0/bin/lean /workspace/artifacts/nao-plano/lean/NaoPlano/Check.lean -o /workspace/artifacts/nao-plano/lean/.lake/build/lib/lean/NaoPlano/Check.olean -i /workspace/artifacts/nao-plano/lean/.lake/build/lib/lean/NaoPlano/Check.ilean -c /workspace/artifacts/nao-plano/lean/.lake/build/ir/NaoPlano/Check.c --setup /workspace/artifacts/nao-plano/lean/.lake/build/ir/NaoPlano/Check.setup.json --json",
+   "level": "trace"},
+  {"message":
+   "NaoPlano/Check.lean:43:8: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲",
+   "level": "warning"},
+  {"message":
+   "NaoPlano/Check.lean:65:8: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲",
+   "level": "warning"}],
+ "inputs":
+ [["deps",
+   [["nao_plano/NaoPlano:extraDep", "3bbcb9642bf89ff6"],
+    ["imports", "00000000000006bb"]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.37.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+   "a46cd4c8c0283f67"],
+  ["/workspace/artifacts/nao-plano/lean/NaoPlano/Check.lean",
+   "890e22377c88c5f7"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: NaoPlano.Check", "e8c0f18c88f46160"],
+  ["Package.id?: (some nao_plano)", "7b352ae654736016"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "94a69d1e709b3a3c"}

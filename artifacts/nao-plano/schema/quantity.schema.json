@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nao-plano.local/schema/quantity.schema.json",
+  "title": "Quantity",
+  "description": "A game integer with a visible reading, prime layers, temperature, occupation, and a reading mode. Not a float.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "visible", "occupation", "temperature", "reading", "exact"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(\\.[a-z0-9]+)*$"
+    },
+    "n": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "description": "The integer that has a spectrum. Required when exact is true."
+    },
+    "visible": {
+      "type": "integer",
+      "description": "The number the player sees. Coarse view."
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["prime", "exponent"],
+        "properties": {
+          "prime": { "type": "integer", "minimum": 2 },
+          "exponent": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "modulus": {
+      "type": "integer",
+      "minimum": 2,
+      "description": "q of the window. One period recovers n mod q."
+    },
+    "occupation": {
+      "enum": ["bosonic", "fermionic"]
+    },
+    "temperature": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "reading": {
+      "enum": ["coarse", "window", "jet"]
+    },
+    "exact": { "type": "boolean" },
+    "seed": { "type": "string", "minLength": 1 },
+    "xi": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "description": "Integer scale of the jet. Not Fontaine's xi."
+    },
+    "z": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Cost of the mean occupation. Not a seed."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "exact": { "const": true } }, "required": ["exact"] },
+      "then": { "required": ["n", "layers", "seed"] }
+    },
+    {
+      "if": { "properties": { "reading": { "const": "window" } }, "required": ["reading"] },
+      "then": { "required": ["modulus"] }
+    },
+    {
+      "if": { "properties": { "reading": { "const": "jet" } }, "required": ["reading"] },
+      "then": { "required": ["xi", "modulus"] }
+    }
+  ]
+}

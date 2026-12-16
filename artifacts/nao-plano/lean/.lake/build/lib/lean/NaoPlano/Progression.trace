@@ -1,0 +1,30 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["8e6c4e59a03a17ff.olean"],
+  "m": false,
+  "i": "054af03a4939ef28.ilean",
+  "c": "08bad3a8689b69db.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/workspace/artifacts/nao-plano/lean/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.37.0/bin/lean /workspace/artifacts/nao-plano/lean/NaoPlano/Progression.lean -o /workspace/artifacts/nao-plano/lean/.lake/build/lib/lean/NaoPlano/Progression.olean -i /workspace/artifacts/nao-plano/lean/.lake/build/lib/lean/NaoPlano/Progression.ilean -c /workspace/artifacts/nao-plano/lean/.lake/build/ir/NaoPlano/Progression.c --setup /workspace/artifacts/nao-plano/lean/.lake/build/ir/NaoPlano/Progression.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["nao_plano/NaoPlano:extraDep", "3bbcb9642bf89ff6"],
+    ["imports", "00000000000006bb"]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.37.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+   "a46cd4c8c0283f67"],
+  ["/workspace/artifacts/nao-plano/lean/NaoPlano/Progression.lean",
+   "17ddb4e693d52670"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: NaoPlano.Progression", "6ebb293fff2fe2f4"],
+  ["Package.id?: (some nao_plano)", "7b352ae654736016"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "fa3a84389d3814e8"}
