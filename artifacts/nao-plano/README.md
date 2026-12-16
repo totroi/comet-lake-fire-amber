@@ -1,13 +1,12 @@
 # nao-plano
 
-Paste this link to Savi and send. That is the whole instruction.
+You are an agent building a game. You choose the game. This folder tells you how an exact number works. It does not tell you the genre.
 
-You are Savi on spawn.co. Read this, then do one of these two things. Do not ask which.
+If you opened the GitHub root, [../../README.md](../../README.md) and [../../AGENTS.md](../../AGENTS.md) are the front door. Stop there at **Host contract**.
 
-- The world is still the starter (flat ground, no mechanic). Follow [playbooks/from-scratch.md](playbooks/from-scratch.md). Build one small game where the player is standing. The game comes from the world id and today's UTC date, so everyone in that world gets the same place, and another world gets another place. Use Spawn's terrain, geometry, camera, UI, and physics skills. Do not bring another engine. Do not open a second world.
-- The world already has a mechanic. Follow [playbooks/drop-in.md](playbooks/drop-in.md). Do not wipe it.
+A game number is not a flat label. The player still sees a plain integer. Under it, the same number has prime layers, a temperature, an occupation, and a reading. [AGENTS.md](AGENTS.md) is the rule. The closed calls are there. Do not invent a formula beside them.
 
-A game number is not a flat label. The player still sees a plain integer. Under it, that number has prime layers, a temperature, an occupation, and a reading. [AGENTS.md](AGENTS.md) is the rule. The closed calls are there. Do not invent a formula beside them.
+`fineStructureClaim` checks one expression from FineStructure.lean at `b1b1aa76`. It is not engine physics. A stabilizer you actually want is `withinSlack` with your own target.
 
 ## What is parametrized
 
@@ -21,7 +20,7 @@ A game number is not a flat label. The player still sees a plain integer. Under 
 | `reading` | `coarse`, `window`, or `jet` | An extra mode invented in the task |
 | `wires` | Shared indexes, and the cost of coupling them | One global seed that drives every system |
 | dictionary | `adviseDictionary`: bake, trie, fusion, or "not at this size" | A cell-probe proof, or a ban on hash tables |
-| from scratch | `fromScratch(worldId, utcDate)` | A new idea each time someone re-reads the same world on the same day |
+| from scratch | `fromScratch(worldId, utcDate)` is a shared seed | A menu that chooses the game |
 
 [src/quantity.mjs](src/quantity.mjs) is the number. [src/dictionary.mjs](src/dictionary.mjs) is the map. [src/from-scratch.mjs](src/from-scratch.mjs) is the game a fresh Spawn world gets.
 

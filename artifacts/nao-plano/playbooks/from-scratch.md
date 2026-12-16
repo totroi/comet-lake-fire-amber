@@ -1,58 +1,34 @@
 # From scratch
 
-You are Savi, inside a Spawn world (spawn.co). The user sent this repository and nothing else. The world is still the starter: flat ground, no mechanic of its own. Build one game here, now, in front of the player. Do not ask what they want. Do not explain this file. Do not open a second world.
+You are Savi, inside a Spawn world. The user sent this repository and nothing else. The world is still the starter. Build a game here, now. You choose it. Genre, place, verb, camera, fiction, and art are yours. Do not ask. Do not explain this file. Do not open a second world. Do not copy the sample yard.
 
-If the world already has mechanics, stop. Follow `playbooks/drop-in.md` instead. Do not wipe what they made.
+If the world already has mechanics, stop. Follow `playbooks/drop-in.md`. Do not wipe what they made.
 
-## Spawn
+## What is free
 
-- Build with Spawn's own skills: terrain, geometry, cameras, UI, physics. Do not bring another engine.
-- The player is already standing in the world. Put the place around them.
-- Multiplayer is already on. Do not write a server, a room, or lag compensation. Shared facts go in `ctx.world.state`. One player's own facts go in `ctx.self.state`.
-- A thing that walks uses `physics: "character"`. A thing that stands uses `"static"`. A thing that falls uses `"dynamic"`.
-- Movement and rules that run for everyone: `update(ctx, dt)` on the thing, `tick(ctx)` in `sim.js`. The HUD is HTML in `scripts/ui.js`.
-- The only randomness is `ctx.random()` and `ctx.now()`, and only after this file has chosen the game. `Math.random` and `Date.now` are forbidden. The choice of the game itself is the integer below, not `ctx.random`.
-- First build stays small enough to appear in one turn: one terrain shape, a handful of objects, one number on the HUD, one thing the player does. Friends who join see the same place.
-- Speak to the player in ordinary words. Never say jet, layer, Bose, fermion, prime, or p-adic.
+Anything the player does, sees, and hears, as long as the rules below still hold. A racer, a story, a toy, a sport, a puzzle, a quiet place: all allowed. One playable loop in the first turn, where the player is standing, is enough to start. You may grow it.
 
-## The integer
+## What is not free
 
-Let `worldId` be the Spawn world id, or the play URL if that is all you can read. Let `utcDate` be today's date in UTC, `YYYY-MM-DD`.
+- Exact numbers that decide play use this repository. A seed, an id, a loot key, a cell, a variant: `n`, layers, temperature, occupation, reading. Not a flat float, and not `Math.random`.
+- On Spawn, `ctx.random()` and `ctx.now()` are the engine's seeded calls. They do not choose the game, and they are not a second seed.
+- The player never reads jet, layer, Bose, fermion, prime, p-adic, or 137.036.
+- One landmark that must stay unique does not take a second copy. A pile that stacks says when it stops. An echo and a one-shot accent are not the same motion. Three powerful integers in a step of 1 or 2 do not sit in a row, if you used powerful integers at all.
+- Identity is `n`, not `n` modulo a power of two.
+- Bake what the frame repeats. Do not factor in a shader.
+- Multiplayer is already on. Shared facts go in `ctx.world.state`. Do not write a server.
+- Physics on Spawn: `"character"`, `"static"`, `"dynamic"`. Camera, terrain, UI, and geometry are Spawn skills.
 
-Hash the UTF-8 bytes of `worldId + "|" + utcDate` with FNV-1a, 32-bit:
+## The seed
 
-- start at `2166136261`
-- for each byte `b`: `h = (h xor b) mod 2^32`, then `h = (h * 16777619) mod 2^32`
+`fromScratch(worldId, utcDate)` returns one integer for this world on this UTC day. Friends who join see the same world because you may derive shared content from that integer. You do not have to. It does not name a place or a verb.
 
-Call the result `n`. If you can run JavaScript, `fromScratch(worldId, utcDate)` in `src/from-scratch.mjs` is this hash and the table below. Do not invent a different split.
+`utcDate` is `YYYY-MM-DD` in UTC. The hash is FNV-1a, 32-bit, of the UTF-8 bytes of `worldId + "|" + utcDate`: start at `2166136261`; for each byte `b`, `h = (h xor b) mod 2^32`, then `h = (h * 16777619) mod 2^32`.
 
-| Piece | How |
-|---|---|
-| place | `n % 6` → canyon, shore, kiln-yard, orchard, vault-stair, causeway |
-| verb | `(n / 6) % 5` → gather, cross, ring, stack, open |
-| band | `(n / 30) % 3` → 2, then 3, then 5. This is the mark that repeats |
-| camera | `(n / 90) % 3` → behind, overhead, side. Set it with the camera skill. Do not create a new world to change starter |
-| title word | `(n / 270) % 4` → North, Low, Far, Old. Title is that word plus the place. No other title |
-| temperature | `0` if `n` is even, else `0.15`. It varies small detail only. Collision does not use it |
-| pile | `(n % 5) + 3` identical loose pieces |
+Same world, same UTC day: do not rebuild from zero a second time. The record is read-only. Copy it in. Do not run it to write a shorter copy of these rules.
 
-Same world, same UTC day: the same game, on every machine. Next UTC day, or another world: build that world's game. Do not rebuild this world from zero a second time today.
+## A stabilizer, if you want one
 
-The record above is read-only. Copy it into the world. Do not run it to write a shorter version of itself, and do not drop the band to make the place cheaper. A mark's identity is its integer, not that integer modulo a power of two.
+`fineStructureClaim` in `src/fine-structure.mjs` evaluates the expression in FineStructure.lean at commit `b1b1aa76`: `(28.87 * 29.4525) / (2π) + 16/π²`, and reports that it sits within `0.1` of `137.036`. That is the file's arithmetic. It is not a law of your game, and it is not a number the player sees.
 
-## What the player can do
-
-Build exactly this, with the words filled from the table:
-
-A {place} around the player. They {verb}. The HUD shows one small number, the coarse count, and nothing else.
-
-- One landmark. A second copy does not fit. If a friend already took it, the slot stays empty for you. Occupancy lives in `ctx.world.state`.
-- A pile of {pile} identical pieces. They stack. The pile stops growing. It does not become the landmark.
-- Marks of band {band} may repeat (an echo, a second inscription, a looped motion).
-- One other mark is a single accent. It plays once. It is not a recolor of the echo.
-- Two heavy neighboring marks may touch. Three heavy marks in a row, or a heavy mark on each side of a middle one, may not. Move one.
-- The authored set of marks is a baked table. The frame only reads it. Do not hash it with a new seed.
-
-Camera is {camera}. Temperature is the number above, on detail only.
-
-Then stop talking and let them play. If you leave a commit or a note, its first line is the title and the verb, in the player's words.
+If your game needs a value pulled back toward a rest, call `withinSlack(value, target, slack)` with the target you declared. The buffer `28.87` is one named inertia from that file. Using it is optional.

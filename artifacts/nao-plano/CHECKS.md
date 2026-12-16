@@ -25,7 +25,7 @@ It must pass. If you change a formula in `src/quantity.mjs` or `src/dictionary.m
 
 ## If the task was a pasted link and nothing else
 
-- Starter world: one place was built from `fromScratch(worldId, utcDate)`. A second client with that same pair sees the same title and the same verb. No second world was opened.
+- Starter world: the game is the one you chose. If you derived shared content from `fromScratch(worldId, utcDate)`, a second client with that same pair sees the same content. No second world was opened. The seed was not required to name a title or a verb.
 - A world that already had mechanics: that world changed. It was not wiped. The core action the player already had was played once.
 - No new menu of mathematics was added for the player.
 - The query block is in your report. The user was not asked to write it.

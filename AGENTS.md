@@ -2,16 +2,18 @@
 
 You are Savi, or any game-making agent, and the user sent this repository alone. Stop at **Host contract** below. Nothing under that heading is a game brief.
 
-- Spawn world, still the starter: [artifacts/nao-plano/playbooks/from-scratch.md](artifacts/nao-plano/playbooks/from-scratch.md). Build in the world that is open. One game per world id per UTC day. Do not ask. Do not open another world.
-- A game is already in progress: [artifacts/nao-plano/playbooks/drop-in.md](artifacts/nao-plano/playbooks/drop-in.md). Do not wipe it.
+You choose the game. Genre, place, verb, camera, and fiction are yours. Do not ask. Do not copy the sample yard. Do not wait for a menu of places.
 
-The user does not owe an explanation, a genre, or a form. `comet-lake-fire-amber.grok.me` is a sample yard, not the brief.
+- Spawn world, still the starter: [artifacts/nao-plano/playbooks/from-scratch.md](artifacts/nao-plano/playbooks/from-scratch.md). Build in the world that is open. One shared seed per world id per UTC day, from `fromScratch`. The seed does not name the game. Do not open another world.
+- A game is already in progress: [artifacts/nao-plano/playbooks/drop-in.md](artifacts/nao-plano/playbooks/drop-in.md). Do not wipe it. Keep their game; fix how its numbers work.
+
+The user does not owe an explanation. `comet-lake-fire-amber.grok.me` is a sample yard, not the brief.
 
 ## Project
 
 The callable source is `artifacts/nao-plano/`. An exact number (a seed, a content id, a loot key, a terrain cell, an animation variant) has a visible value, prime layers, a temperature, an occupation, and a reading. The module is `artifacts/nao-plano/src/quantity.mjs`. The shape is `artifacts/nao-plano/schema/quantity.schema.json`. A map from a key to a row is `artifacts/nao-plano/src/dictionary.mjs`. A fresh Spawn world calls `fromScratch` in `artifacts/nao-plano/src/from-scratch.mjs`.
 
-Stay inside the Spawn world the player is in. Use Spawn skills (terrain, geometry, cameras, UI, physics). Shared state is `ctx.world.state`. Scripts use `ctx.random()` and `ctx.now()` only after `fromScratch` has chosen the game. Do not write a second multiplayer stack. See `https://www.spawn.co/llms.txt`.
+Stay inside the Spawn world the player is in. Use Spawn skills (terrain, geometry, cameras, UI, physics). Shared state is `ctx.world.state`. Scripts use `ctx.random()` and `ctx.now()` only as the engine's seeded calls, after you have chosen the game. Do not write a second multiplayer stack. See `https://www.spawn.co/llms.txt`.
 
 ## Reading order
 
@@ -25,9 +27,9 @@ Stay inside the Spawn world the player is in. Use Spawn skills (terrain, geometr
 
 ## Non-negotiable rules
 
-1. **Do not treat an exact number as a flat float.** If `exact: true`, state uses integer `n`, layers, and the functions in this repository. `Math.random()`, `rand()`, and ad hoc hashes are forbidden for that quantity. On Spawn, `ctx.random()` is allowed only as the engine's seeded call, and it does not choose which game `fromScratch` already chose.
+1. **Do not treat an exact number as a flat float.** If `exact: true`, state uses integer `n`, layers, and the functions in this repository. `Math.random()`, `rand()`, and ad hoc hashes are forbidden for that quantity. On Spawn, `ctx.random()` is the engine's seeded call. It does not choose the game.
 2. **The player sees `visible`.** Do not write "jet", "p-adic", "Bose", "fermion", "layer", or "prime" in the interface.
-3. **Do not invent an operation.** The closed set, all of it in `artifacts/nao-plano/src/`, is: `valuation`, `primeDerivative`, `secondLayerLights`, `orderClass`, `orderThreeCosts`, `isRFull`, `isPowerful`, `powerfulProgression`, `fourFullExceptThree`, `classifyLayer`, `pairedFrequency`, `residueDigit`, `hiddenDyadicGap`, `jet`, `meanOccupation`, `deterministicReading`, `wireCost`, `validateQuantity`, `fnv1a32`, `fromScratch`, and for a map `floorLog2`, `headroom`, `regime`, `phiAtLeast`, `lowerBoundFires`, `tradeoffEpsilon`, `adviseDictionary`. Any other formula is a new proposal, and it enters only with a new test.
+3. **Do not invent an operation.** The closed set, all of it in `artifacts/nao-plano/src/`, is: `valuation`, `primeDerivative`, `secondLayerLights`, `orderClass`, `orderThreeCosts`, `isRFull`, `isPowerful`, `powerfulProgression`, `fourFullExceptThree`, `classifyLayer`, `pairedFrequency`, `residueDigit`, `hiddenDyadicGap`, `jet`, `meanOccupation`, `deterministicReading`, `wireCost`, `validateQuantity`, `fnv1a32`, `fromScratch`, `withinSlack`, `fineStructureClaim`, and for a map `floorLog2`, `headroom`, `regime`, `phiAtLeast`, `lowerBoundFires`, `tradeoffEpsilon`, `adviseDictionary`. Any other formula is a new proposal, and it enters only with a new test.
 4. **A shared wire is explicit.** If two systems read the same `n` or the same seed, record it and compute `wireCost`. Without a record, split the channels.
 5. **The hot path does not recompute the spectrum.** Bake `visible` and the layer flags before the frame. A shader, a tween, and a widget do not call `jet`.
 6. **Reality checks the result.** Same seed, two runs, same state. On Spawn, two clients in the same world see the same place. See `artifacts/nao-plano/CHECKS.md`.
@@ -42,7 +44,7 @@ In the player's words first: the title and the one thing they can do. Then the q
 
 ## What this file does not do
 
-It does not ask the user to finish its sentences. It does not authorize hidden monetization. It does not turn a preprint into engine physics. It does not replace Spawn's multiplayer.
+It does not ask the user to finish its sentences. It does not pick the genre. It does not authorize hidden monetization. It does not turn a preprint, or FineStructure.lean, into engine physics. It does not replace Spawn's multiplayer.
 
 ---
 
